@@ -20,6 +20,7 @@ public class MainMenuFrame extends JFrame {
 
     private static final String CARD_CPU_RR = "CPU_ROUND_ROBIN";
     private static final String CARD_DISK_LOOK = "DISK_LOOK";
+    private static final String CARD_DISK_CLOOK = "DISK_CLOOK";
 
     private CardLayout cardLayout;
     private JPanel contentArea;
@@ -77,14 +78,7 @@ public class MainMenuFrame extends JFrame {
         sidebar.add(Box.createVerticalStrut(6));
 
         JButton diskCLookBtn = createSidebarButton("4. Disk C-LOOK");
-        diskCLookBtn.addActionListener(e ->
-            JOptionPane.showMessageDialog(
-                this,
-                "Plug Teammate 2's Disk C-LOOK Panel here.",
-                "Message",
-                JOptionPane.INFORMATION_MESSAGE
-            )
-        );
+        diskCLookBtn.addActionListener(e -> cardLayout.show(contentArea, CARD_DISK_CLOOK));
         sidebar.add(diskCLookBtn);
 
         // Push bottom buttons to the bottom of the sidebar
@@ -107,6 +101,7 @@ public class MainMenuFrame extends JFrame {
         contentArea = new JPanel(cardLayout);
 
         contentArea.add(new DiskLOOKPanel(), CARD_DISK_LOOK);
+        contentArea.add(new DiskCLOOKPanel(), CARD_DISK_CLOOK);
         contentArea.add(new CPURoundRobinPanel(), CARD_CPU_RR);
 
         return contentArea;
